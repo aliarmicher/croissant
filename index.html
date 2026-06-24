@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نان و شیرینی علی</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <!-- Vazir Font از CDN -->
+    <link href="https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazir', Tahoma, sans-serif;
+            background: #f7f0e6;
+            color: #3e2c1b;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6b3f1f, #8b5a2b);
+            color: #fff9f0;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid #d4a373;
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .section {
+            background: #ffffff;
+            padding: 28px 22px;
+            margin-bottom: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.25s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            font-size: 1.9rem;
+            border-right: 6px solid #b47c48;
+            padding-right: 14px;
+            margin-bottom: 22px;
+            color: #4a2e1a;
+        }
+
+        /* ===== اینستاگرام باکس ===== */
+        .instagram-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            background: #fcf6ee;
+            border-radius: 60px;
+            padding: 12px 28px;
+            border: 2px dashed #d4a373;
+            transition: 0.2s;
+        }
+
+        .instagram-box:hover {
+            background: #fff3e6;
+            border-color: #b47c48;
+        }
+
+        .instagram-box a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            color: #3e2c1b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .instagram-box i {
+            font-size: 2.4rem;
+            color: #E4405F;
+            transition: 0.2s;
+        }
+
+        .instagram-box a:hover i {
+            transform: scale(1.15);
+        }
+
+        /* ===== عکس تکی ===== */
+        .single-image {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .single-image img {
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 18px;
+            border: 3px solid #d4a373;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .single-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(107, 63, 31, 0.2);
+            border-color: #b47c48;
+        }
+
+        .single-image .caption {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            color: #5a402b;
+            font-weight: 500;
+        }
+
+        /* ===== لایت‌باکس (بزرگ‌نمایی) ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 92%;
+            max-height: 85vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            object-fit: contain;
+            border: 4px solid #d4a373;
+        }
+
+        .lightbox .close-btn {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            color: #fff;
+            font-size: 3.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .lightbox .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .lightbox .caption-big {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #fff;
+            font-size: 1.3rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 24px;
+            width: fit-content;
+            margin: 0 auto;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== تماس ===== */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 1.05rem;
+            margin: 10px 0 18px;
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            width: 28px;
+            color: #8b5a2b;
+            font-size: 1.3rem;
+        }
+
+        .btn-wa {
+            display: inline-block;
+            background: #25d366;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            margin-top: 8px;
+        }
+
+        .btn-wa:hover {
+            background: #1ebe5a;
+            transform: scale(1.02);
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-wa i {
+            margin-left: 10px;
+        }
+
+        /* ===== QR ===== */
+        .qr-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .qr-box img {
+            width: 180px;
+            border-radius: 16px;
+            border: 3px solid #d4a373;
+            padding: 6px;
+            background: #fffdf9;
+        }
+
+        .qr-box p {
+            font-size: 0.95rem;
+            color: #6b5a47;
+            background: #f3ede6;
+            padding: 6px 18px;
+            border-radius: 30px;
+        }
+
+        /* ===== فوتر ===== */
+        footer {
+            text-align: center;
+            padding: 26px 20px;
+            background: #2e1f12;
+            color: #d9c6b0;
+            border-top: 4px solid #b47c48;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        footer span {
+            color: #e6c99c;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.6rem;
+            }
+
+            .instagram-box {
+                border-radius: 30px;
+                padding: 10px 18px;
+            }
+
+            .btn-wa {
+                padding: 12px 26px;
+                font-size: 1rem;
+            }
+
+            .lightbox .close-btn {
+                top: 20px;
+                left: 20px;
+                font-size: 2.5rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .lightbox .caption-big {
+                font-size: 1rem;
+                bottom: 20px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🥐 نان و شیرینی علی</h1>
+        <p>کروسان، شیرینی و نان تازه · هر روز با عشق</p>
+    </header>
+
+    <div class="container">
+
+        <!-- ===== اینستاگرام ===== -->
+        <div class="section">
+            <div class="instagram-box">
+                <a href="https://instagram.com/monsieur__croissant?igsh=MXQ0bWFxc3FhM2NhaQ==" target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                    monsieur__croissant
+                </a>
+                <span style="color:#8b5a2b; font-size:0.9rem;">|</span>
+                <span style="color:#5a402b; font-size:0.95rem;">محتواهای روزانه</span>
+            </div>
+        </div>
+
+        <!-- ===== عکس تکی ===== -->
+        <div class="section">
+            <h2>🖼️ محصول ویژه</h2>
+            <div class="single-image" id="mainImage">
+                <img src="https://www.natli.ir/upload/prod/hu/WE06.jpg" alt="کروسان شکلاتی" />
+                <div class="caption">🥐 کروسان شکلاتی · برای بزرگ‌نمایی کلیک کن</div>
+            </div>
+        </div>
+
+        <!-- ===== تماس ===== -->
+        <div class="section contact">
+            <h2>📞 تماس با ما</h2>
+            <div class="contact-info">
+                <p><i class="fas fa-phone-alt"></i> ۰۹۱۳۳۶۷۰۰۹۵</p>
+                <p><i class="fas fa-map-pin"></i> اصفهان، خیابان توحید میانی، خ شهید قندی، جنب مخابرات، ررکافه کروسان</p>
+                <p><i class="fas fa-envelope"></i> example@gmail.com</p>
+            </div>
+
+            <a class="btn-wa" href="https://wa.me/989123456789">
+                <i class="fab fa-whatsapp"></i> سفارش در واتساپ
+            </a>
+        </div>
+
+        <!-- ===== QR ===== -->
+        <div class="section qr">
+            <h2>📲 اسکن برای ورود به سایت</h2>
+            <div class="qr-box">
+                <img src="https://www.natli.ir/upload/prod/hu/WE06.jpg" alt="QR Code" />
+                <p>QR Code سایت یا اینستاگرام</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <span>© ۲۰۲۶</span> · تمامی حقوق برای <strong>نان و شیرینی علی</strong> محفوظ است.
+    </footer>
+
+    <!-- ===== لایت‌باکس ===== -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-btn" id="closeLightbox">&times;</span>
+        <img id="lightboxImg" src="" alt="بزرگ‌نمایی" />
+        <div class="caption-big" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        // ===== کد لایت‌باکس =====
+        const mainImage = document.getElementById('mainImage');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const closeBtn = document.getElementById('closeLightbox');
+
+        // باز کردن لایت‌باکس با کلیک روی عکس
+        mainImage.addEventListener('click', function() {
+            const img = this.querySelector('img');
+            const caption = this.querySelector('.caption')?.textContent || '';
+
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // بستن با دکمه X
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeLightbox();
+        });
+
+        // بستن با کلیک روی پس‌زمینه
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // بستن با کلید Esc
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>
